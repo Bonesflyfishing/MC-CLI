@@ -1,4 +1,5 @@
 #commands/start.py
+import shlex
 import shutil
 import subprocess
 import sys
@@ -44,7 +45,7 @@ def run(args):
         sys.exit(f"Error: the folder {folder} is missing")
 
     if instance["software"] == "bedrock":
-        command = "LD_LIBRARY_PATH=. ./bedrock_server"
+        command = "env LD_LIBRARY_PATH=. ./bedrock_server"
     else:
         eula = folder / "eula.txt"
         if not eula.exists() or "eula=true" not in eula.read_text().splitlines():
@@ -52,8 +53,17 @@ def run(args):
         forge = instance["software"] == "forge"
         command = "sh run.sh nogui" if forge else "java -jar server.jar nogui"
 
+    ram = instance.get("ram")
+    if ram and instance["software"] != "bedrock":
+        # Java reads its options from here, so this also works with Forge's run.sh
+        command = f"env {shlex.quote(f'JDK_JAVA_OPTIONS=-Xms{ram} -Xmx{ram}')} {command}"
+
+    # the supervisor restarts the server if it crashes
+    supervisor = Path(__file__).resolve().parent.parent / "servers" / "supervisor.py"
+    wrapped = f"{shlex.join([sys.executable, str(supervisor), str(folder)])} {command}"
+
     subprocess.run(["tmux", "new-session", "-d", "-s", f"mc-{args.name}",
-                    "-c", str(folder), command], check=True)
+                    "-c", str(folder), wrapped], check=True)
     time.sleep(3)  # long enough to catch an immediate crash
     if not has_session(args.name):
         sys.exit(f"Error: the server stopped right away. To see why, run:\n"

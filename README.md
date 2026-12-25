@@ -1,4 +1,4 @@
-# MC
+# mc
 
 A command-line tool for installing and managing Minecraft servers on headless Linux. It uses only the Python standard library.
 
@@ -24,11 +24,13 @@ A command-line tool for installing and managing Minecraft servers on headless Li
 | `mc restart <name>` | Restart a server |
 | `mc console <name>` | View output and send server commands. Type `leave` or `exit` to return |
 | `mc list_all` | Show all servers and whether they are running |
+| `mc service <name> on` or `off` | Start a server at boot, or stop doing so |
+| `mc ram <name> <amount>` | Set a Java server’s memory, such as `4G` |
 | `mc remove <name>` | Remove a server, with confirmation before deleting files |
-| `mc service <name> on` | Adds the server as a system service |
-| `mc service <name> off` | Deactivates server as service |
 
 Run `mc --help` or `mc <command> --help` for usage details.
+
+Servers started with `mc` restart automatically after a crash, giving up after repeated failures.
 
 ## Supported servers
 

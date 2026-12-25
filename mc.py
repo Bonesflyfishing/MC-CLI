@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 import argparse
 
-from commands import config, console, eula, install, list_all, remove, restart, start, stop
+from commands import config, console, eula, install, list_all, ram, remove, restart, service, start, stop
 
-COMMANDS = {"install": install, "config": config, "eula": eula, "console": console, "list_all": list_all, "start": start, "stop": stop, "restart": restart, "remove": remove}
+COMMANDS = {"install": install, "config": config, "eula": eula, "console": console, "list_all": list_all, "start": start, "stop": stop, "restart": restart, "remove": remove, "service": service, "ram": ram}
 
 
 def main():

@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import registry
+from commands import ram, service
 from servers import bedrock, forge, paper, vanilla
 
 HELP = "install a server"
@@ -108,3 +109,10 @@ def install(software, version):
 
     print(f"\nThe installation {software}:{build['version']} was successfully installed. "
           + server.next_steps(name))
+
+    if software != "bedrock":
+        ram.ask(name)
+
+    answer = input("Start this server automatically at boot? [y, N]: ")
+    if answer.strip().lower() in ("y", "yes"):
+        service.enable(name)

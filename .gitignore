@@ -7,3 +7,5 @@
 !/README.md
 !/update.sh
 __pycache__/
+
+!/build-deb.sh

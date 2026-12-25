@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import registry
+from commands import service
 from commands.list_all import running_servers
 
 HELP = "remove a server and its files"
@@ -30,6 +31,7 @@ def safe_to_delete(folder, others):
 
 
 def forget(name):
+    service.disable(name)
     instances = registry.load()
     instances.pop(name, None)
     registry.FILE.write_text(json.dumps(instances, indent=2))

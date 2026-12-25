@@ -20,6 +20,18 @@ def check():
         sys.exit("Error: this installer needs 64-bit x86 Linux for Bedrock")
 
 
+def list_versions(software):
+    with common.open_url(API, AGENT) as response:
+        links = json.load(response)["result"]["links"]
+    names = {"serverBedrockLinux": "latest", "serverBedrockPreviewLinux": "preview"}
+    found = []
+    for link in links:
+        if link["downloadType"] in names:
+            number = re.search(r"server-([\d.]+)\.zip", link["downloadUrl"]).group(1)
+            found.append(f"{names[link['downloadType']]} ({number})")
+    return found
+
+
 def find_build(software, version):
     """version is latest, preview, or a number such as 1.26.71.1"""
     print("By installing you agree to the Minecraft EULA: https://minecraft.net/eula")

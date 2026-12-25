@@ -17,7 +17,10 @@ def is_server(args):
     program = Path(args[0]).name
     if program == "bedrock_server":
         return True
-    return program == "java" and any(Path(a).name == "server.jar" for a in args[1:])
+    # Forge is started from unix_args.txt (or a shim jar) instead of server.jar
+    return program == "java" and any(
+        Path(a).name == "server.jar" or a.endswith(("unix_args.txt", "-shim.jar"))
+        for a in args[1:])
 
 
 def running_servers():

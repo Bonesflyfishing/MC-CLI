@@ -16,6 +16,13 @@ def check():
         sys.exit("Error: Java is not installed or not in PATH")
 
 
+def list_versions(software):
+    """The newest few versions, without pre-releases."""
+    with common.open_url(f"{API}/{software}") as response:
+        groups = json.load(response)["versions"]
+    return [v for group in groups.values() for v in group if "-" not in v][:8]
+
+
 def find_build(software, version):
     """Return the newest stable build."""
     try:
@@ -36,12 +43,14 @@ def find_build(software, version):
 def install(build, path):
     jar = path / "server.jar"
     common.download(build["url"], jar, build["sha256"])
-    common.progress("Installing", 0)
-    # Prepares the server files without starting the server
-    subprocess.run(["java", "-Dpaperclip.patchonly=true", "-jar", jar.name],
-                   cwd=path, check=True, capture_output=True)
-    common.progress("Installing", 100)
-    print()
+    print("Installing (first run, this can take a few minutes) ...")
+    # With no accepted eula, the server creates its files and then exits.
+    # Java's output is shown so you can see that it is working.
+    subprocess.run(["java", "-jar", jar.name, "nogui"],
+                   cwd=path, stdin=subprocess.DEVNULL, check=True)
+    if not (path / "eula.txt").exists():
+        raise ValueError("the first run did not create eula.txt, see the output above")
+    print("Installing [==========100%]")
 
 
 def next_steps(name):

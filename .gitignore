@@ -1,0 +1,9 @@
+/*
+!/.gitignore
+!/mc.py
+!/registry.py
+!/commands/
+!/servers/
+!/README.md
+!/update.sh
+__pycache__/

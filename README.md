@@ -1,4 +1,4 @@
-# mc
+# MC
 
 A command-line tool for installing and managing Minecraft servers on headless Linux. It uses only the Python standard library.
 

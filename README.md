@@ -25,6 +25,8 @@ A command-line tool for installing and managing Minecraft servers on headless Li
 | `mc console <name>` | View output and send server commands. Type `leave` or `exit` to return |
 | `mc list_all` | Show all servers and whether they are running |
 | `mc remove <name>` | Remove a server, with confirmation before deleting files |
+| `mc service <name> on` | Adds the server as a system service |
+| `mc service <name> off` | Deactivates server as service |
 
 Run `mc --help` or `mc <command> --help` for usage details.
 
